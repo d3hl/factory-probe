@@ -13,6 +13,16 @@ class SlugifyTest(unittest.TestCase):
     def test_turns_ampersand_between_characters_into_and(self):
         self.assertEqual(slugify("Salt&Pepper"), "salt-and-pepper")
 
+    def test_raises_type_error_for_none_title(self):
+        with self.assertRaises(TypeError) as context:
+            slugify(None)
+        self.assertTrue(str(context.exception))
+
+    def test_raises_type_error_for_integer_title(self):
+        with self.assertRaises(TypeError) as context:
+            slugify(42)
+        self.assertTrue(str(context.exception))
+
 
 if __name__ == "__main__":
     unittest.main()
