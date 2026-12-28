@@ -13,6 +13,12 @@ class SlugifyTest(unittest.TestCase):
     def test_turns_ampersand_between_characters_into_and(self):
         self.assertEqual(slugify("Salt&Pepper"), "salt-and-pepper")
 
+    def test_turns_hash_between_words_into_number(self):
+        self.assertEqual(slugify("Room # Nine"), "room-number-nine")
+
+    def test_turns_hash_between_characters_into_number(self):
+        self.assertEqual(slugify("Room#Nine"), "room-number-nine")
+
 
 if __name__ == "__main__":
     unittest.main()
