@@ -22,6 +22,9 @@ class SlugifyTest(unittest.TestCase):
     def test_turns_hash_at_the_end_into_number(self):
         self.assertEqual(slugify("C#"), "c-number")
 
+    def test_turns_hash_at_the_start_into_number(self):
+        self.assertEqual(slugify("#One"), "number-one")
+
 
 if __name__ == "__main__":
     unittest.main()
