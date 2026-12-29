@@ -16,7 +16,6 @@ class SlugifyTest(unittest.TestCase):
     def test_turns_asterisk_between_words_into_star(self):
         self.assertEqual(slugify("Five * Hotel"), "five-star-hotel")
 
-    @unittest.skip("unspaced asterisks")
     def test_turns_asterisk_between_characters_into_star(self):
         self.assertEqual(slugify("Five*Hotel"), "five-star-hotel")
 
