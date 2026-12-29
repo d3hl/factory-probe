@@ -16,6 +16,9 @@ class SlugifyTest(unittest.TestCase):
     def test_turns_pound_sign_between_words_into_pound(self):
         self.assertEqual(slugify("Five £ Menu"), "five-pound-menu")
 
+    def test_turns_pound_sign_between_characters_into_pound(self):
+        self.assertEqual(slugify("Five£Menu"), "five-pound-menu")
+
 
 if __name__ == "__main__":
     unittest.main()
