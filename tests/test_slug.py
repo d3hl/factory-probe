@@ -13,6 +13,12 @@ class SlugifyTest(unittest.TestCase):
     def test_turns_ampersand_between_characters_into_and(self):
         self.assertEqual(slugify("Salt&Pepper"), "salt-and-pepper")
 
+    def test_joins_words_with_underscores(self):
+        self.assertEqual(slugify("Lunch Time"), "lunch_time")
+
+    def test_leaves_no_underscore_at_either_end(self):
+        self.assertEqual(slugify("  Late  Lunch!  "), "late_lunch")
+
 
 if __name__ == "__main__":
     unittest.main()
