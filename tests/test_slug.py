@@ -13,6 +13,9 @@ class SlugifyTest(unittest.TestCase):
     def test_turns_ampersand_between_characters_into_and(self):
         self.assertEqual(slugify("Salt&Pepper"), "salt-and-pepper")
 
+    def test_writes_greek_letters_as_latin(self):
+        self.assertEqual(slugify("Γάδε"), "gade")
+
 
 if __name__ == "__main__":
     unittest.main()
