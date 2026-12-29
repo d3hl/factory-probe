@@ -4,14 +4,14 @@ from slug import slugify
 
 
 class SlugifyTest(unittest.TestCase):
-    def test_joins_words_with_hyphens(self):
-        self.assertEqual(slugify("Hello, World!"), "hello-world")
+    def test_drops_punctuation_between_words(self):
+        self.assertEqual(slugify("Hello, World!"), "hello_world")
 
     def test_turns_ampersand_between_words_into_and(self):
-        self.assertEqual(slugify("Salt & Pepper"), "salt-and-pepper")
+        self.assertEqual(slugify("Salt & Pepper"), "salt_and_pepper")
 
     def test_turns_ampersand_between_characters_into_and(self):
-        self.assertEqual(slugify("Salt&Pepper"), "salt-and-pepper")
+        self.assertEqual(slugify("Salt&Pepper"), "salt_and_pepper")
 
     def test_joins_words_with_underscores(self):
         self.assertEqual(slugify("Lunch Time"), "lunch_time")
