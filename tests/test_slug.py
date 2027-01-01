@@ -1,6 +1,6 @@
 import unittest
 
-from slug import initials, slugify, unique_slug
+from slug import initials, slugify, unique_slug, unique_slugs
 
 
 class SlugifyTest(unittest.TestCase):
@@ -55,6 +55,32 @@ class InitialsTest(unittest.TestCase):
     def test_returns_empty_string_when_slug_is_empty(self):
         self.assertEqual(initials("!!!"), "")
         self.assertEqual(initials(""), "")
+
+
+class UniqueSlugsTest(unittest.TestCase):
+    def test_gives_duplicate_title_a_numbered_slug(self):
+        self.assertEqual(
+            unique_slugs(["Red Fox", "Blue Jay", "Red Fox"]),
+            ["red-fox", "blue-jay", "red-fox-2"],
+        )
+
+    def test_numbers_collisions_with_earlier_numbered_slugs(self):
+        self.assertEqual(
+            unique_slugs(["Red Fox", "Red Fox", "Red Fox 2"]),
+            ["red-fox", "red-fox-2", "red-fox-2-2"],
+        )
+
+    def test_returns_empty_list_for_empty_input(self):
+        self.assertEqual(unique_slugs([]), [])
+
+    def test_raises_value_error_for_empty_slug(self):
+        with self.assertRaises(ValueError):
+            unique_slugs(["Red Fox", "!!!"])
+
+    def test_does_not_change_titles(self):
+        titles = ["Red Fox", "Blue Jay", "Red Fox"]
+        unique_slugs(titles)
+        self.assertEqual(titles, ["Red Fox", "Blue Jay", "Red Fox"])
 
 
 if __name__ == "__main__":
