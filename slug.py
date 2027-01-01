@@ -4,5 +4,18 @@ import re
 
 
 def slugify(title: str) -> str:
-    """Lowercase the title, turn ampersands into "and" and yen signs into "yen", and join its words with hyphens."""
-    return re.sub(r"[^a-z0-9]+", "-", title.replace("&", " and ").replace("¥", " yen ").lower()).strip("-")
+    """Lowercase the title, turn ampersands into "and", and join its words with hyphens."""
+    return re.sub(r"[^a-z0-9]+", "-", title.replace("&", " and ").lower()).strip("-")
+
+
+def unique_slug(title: str, taken) -> str:
+    """Return the slug for the title, or the first free hyphen-numbered variant."""
+    slug = slugify(title)
+    if not slug:
+        raise ValueError("title produces an empty slug")
+    if slug not in taken:
+        return slug
+    number = 2
+    while f"{slug}-{number}" in taken:
+        number += 1
+    return f"{slug}-{number}"
