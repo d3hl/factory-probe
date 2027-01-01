@@ -19,3 +19,14 @@ def unique_slug(title: str, taken) -> str:
     while f"{slug}-{number}" in taken:
         number += 1
     return f"{slug}-{number}"
+
+
+def unique_slugs(titles) -> list[str]:
+    """Return a list of slugs, one per title, all different from each other."""
+    taken = set()
+    slugs = []
+    for title in titles:
+        slug = unique_slug(title, taken)
+        taken.add(slug)
+        slugs.append(slug)
+    return slugs
