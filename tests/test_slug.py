@@ -1,6 +1,6 @@
 import unittest
 
-from slug import slugify, unique_slugs, unique_slug
+from slug import initials, slugify, unique_slug, unique_slugs
 
 
 class SlugifyTest(unittest.TestCase):
@@ -40,6 +40,21 @@ class UniqueSlugTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             unique_slug("!!!", taken)
         self.assertEqual(taken, set())
+
+
+class InitialsTest(unittest.TestCase):
+    def test_returns_first_character_of_each_slug_part(self):
+        self.assertEqual(initials("Red Fox"), "rf")
+
+    def test_uses_and_from_ampersand_slug(self):
+        self.assertEqual(initials("Salt & Pepper"), "sap")
+
+    def test_keeps_leading_digit(self):
+        self.assertEqual(initials("2 Blue Jays"), "2bj")
+
+    def test_returns_empty_string_when_slug_is_empty(self):
+        self.assertEqual(initials("!!!"), "")
+        self.assertEqual(initials(""), "")
 
 
 class UniqueSlugsTest(unittest.TestCase):

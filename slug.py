@@ -8,6 +8,11 @@ def slugify(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", title.replace("&", " and ").lower()).strip("-")
 
 
+def initials(title: str) -> str:
+    """Return the first character of each part of the title's slug, joined without a separator."""
+    return "".join(part[0] for part in slugify(title).split("-") if part)
+
+
 def unique_slug(title: str, taken) -> str:
     """Return the slug for the title, or the first free hyphen-numbered variant."""
     slug = slugify(title)
