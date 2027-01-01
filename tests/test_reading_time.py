@@ -1,6 +1,6 @@
 import unittest
 
-from reading_time import reading_time, word_count
+from reading_time import longest_word, reading_time, word_count
 
 
 class WordCountTest(unittest.TestCase):
@@ -39,6 +39,21 @@ class ReadingTimeTest(unittest.TestCase):
 
     def test_returns_at_least_one_minute_for_empty_text(self):
         self.assertEqual(reading_time(""), "1 min read")
+
+
+class LongestWordTest(unittest.TestCase):
+    def test_returns_the_longest_word_as_written(self):
+        self.assertEqual(longest_word("a red balloon"), "balloon")
+
+    def test_returns_the_first_of_tied_longest_words(self):
+        self.assertEqual(longest_word("blue jays sing"), "blue")
+
+    def test_keeps_punctuation_attached_to_a_word(self):
+        self.assertEqual(longest_word("Hello, you"), "Hello,")
+
+    def test_returns_empty_string_for_empty_and_whitespace_only_text(self):
+        self.assertEqual(longest_word(""), "")
+        self.assertEqual(longest_word("   "), "")
 
 
 if __name__ == "__main__":

@@ -10,6 +10,12 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+def longest_word(text: str) -> str:
+    """Return the longest whitespace-separated word in text, first on ties."""
+    words = text.split()
+    return max(words, key=len) if words else ""
+
+
 def reading_time(text: str) -> str:
     """Return a reading-time label, rounded up to a whole minute with a minimum of one."""
     minutes = max(1, math.ceil(word_count(text) / WORDS_PER_MINUTE))
